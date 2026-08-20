@@ -1,0 +1,89 @@
+site_name: LBB — Laboratório de Bioinformática e Biodiversidade
+site_description: >-
+  Laboratório de Bioinformática e Biodiversidade da Universidade
+  Estadual de Goiás (UEG). Pesquisa em genômica, bioinformática e
+  conservação da biodiversidade.
+site_url: https://lbb-ueg.github.io/
+repo_url: https://github.com/LBB-UEG
+repo_name: LBB-UEG
+copyright: >-
+  © Laboratório de Bioinformática e Biodiversidade — Universidade Estadual de Goiás
+
+theme:
+  name: material
+  language: pt-BR
+  icon:
+    logo: material/dna
+    repo: fontawesome/brands/github
+  palette:
+    # Modo claro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: green
+      toggle:
+        icon: material/weather-night
+        name: Mudar para o modo escuro
+    # Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: green
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para o modo claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+
+nav:
+  - Início: index.md
+  - Pesquisa: pesquisa.md
+  - Equipe: equipe.md
+  - Publicações: publicacoes.md
+  - Tutoriais:
+      - tutoriais/index.md
+      - Acesso remoto com VS Code + GitHub: tutoriais/vscode-remoto-github.md
+  - Contato: contato.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      title: Nesta página
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/LBB-UEG
+      name: LBB no GitHub
+    - icon: material/school
+      link: https://www.ueg.br/
+      name: Universidade Estadual de Goiás
+
+plugins:
+  - search:
+      lang: pt
