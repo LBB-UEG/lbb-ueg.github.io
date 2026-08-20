@@ -40,7 +40,7 @@ Goiás (UEG) desenvolve pesquisa na interface entre **biologia computacional** e
 
 ## Onde estamos
 
-Universidade Estadual de Goiás — Campus Central, Anápolis, Goiás, Brasil.
+Universidade Estadual de Goiás — Campus Oeste, Iporá, Goiás, Brasil.
 
 ## Como participar
 
