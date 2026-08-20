@@ -1,17 +1,15 @@
 # Equipe
 
-!!! note "Página em construção"
-    Substitua os campos abaixo pelos dados reais da equipe. Para
-    adicionar fotos, coloque os arquivos em `docs/assets/equipe/` e
-    referencie com `![Nome](../assets/equipe/nome.jpg){ width="150" }`.
+"Página em construção"
 
 ## Coordenação
 
 **Prof. Dr. Rhewter Nunes**
 Coordenador do LBB — Universidade Estadual de Goiás
-[:fontawesome-brands-github:](https://github.com/Rhewter) ·
-[Currículo Lattes](http://lattes.cnpq.br/) ·
-[ORCID](https://orcid.org/)
+
+[GitHub](https://github.com/Rhewter) ·
+[Currículo Lattes](http://lattes.cnpq.br/6169806655018346) ·
+[ORCID](https://orcid.org/0000-0001-7770-7707)
 
 ## Pós-graduação
 
