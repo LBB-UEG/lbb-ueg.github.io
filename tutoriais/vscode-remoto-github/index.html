@@ -1,0 +1,2506 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Laboratório de Bioinformática e Biodiversidade da Universidade Estadual de Goiás (UEG). Pesquisa em genômica, bioinformática e conservação da biodiversidade.">
+      
+      
+      
+        <link rel="canonical" href="https://lbb-ueg.github.io/tutoriais/vscode-remoto-github/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../contato/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Acesso remoto com VS Code + GitHub - LBB — Laboratório de Bioinformática e Biodiversidade</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#acesso-remoto-ao-servidor-do-lgbio-pelo-vs-code-configuracao-do-github" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="LBB — Laboratório de Bioinformática e Biodiversidade" class="md-header__button md-logo" aria-label="LBB — Laboratório de Bioinformática e Biodiversidade" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 2h2v2c0 1.44.68 2.61 1.88 3.78.86.83 2.01 1.63 3.21 2.42l-1.83 1.19C8.27 10.72 7.31 10 6.5 9.21 5.07 7.82 4 6.1 4 4zm14 0h2v2c0 2.1-1.07 3.82-2.5 5.21-1.41 1.38-3.21 2.52-4.96 3.63-1.75 1.12-3.45 2.21-4.66 3.38C6.68 17.39 6 18.56 6 20v2H4v-2c0-2.1 1.07-3.82 2.5-5.21 1.41-1.38 3.21-2.52 4.96-3.63 1.75-1.12 3.45-2.21 4.66-3.38C17.32 6.61 18 5.44 18 4zm-3.26 10.61c.99.67 1.95 1.39 2.76 2.18C18.93 16.18 20 17.9 20 20v2h-2v-2c0-1.44-.68-2.61-1.88-3.78-.86-.83-2.01-1.63-3.21-2.42zM7 3h10v1l-.06.5H7.06L7 4zm.68 3h8.64c-.24.34-.52.69-.9 1.06l-.51.44H9.07l-.49-.44c-.38-.37-.66-.72-.9-1.06m1.41 10.5h5.84l.49.44c.38.37.66.72.9 1.06H7.68c.24-.34.52-.69.9-1.06zm-2.03 3h9.88l.06.5v1H7v-1z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LBB — Laboratório de Bioinformática e Biodiversidade
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Acesso remoto com VS Code + GitHub
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="green"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/LBB-UEG" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LBB-UEG
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../pesquisa/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pesquisa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../equipe/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Equipe
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../publicacoes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Publicações
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutoriais
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contato/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contato
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LBB — Laboratório de Bioinformática e Biodiversidade" class="md-nav__button md-logo" aria-label="LBB — Laboratório de Bioinformática e Biodiversidade" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 2h2v2c0 1.44.68 2.61 1.88 3.78.86.83 2.01 1.63 3.21 2.42l-1.83 1.19C8.27 10.72 7.31 10 6.5 9.21 5.07 7.82 4 6.1 4 4zm14 0h2v2c0 2.1-1.07 3.82-2.5 5.21-1.41 1.38-3.21 2.52-4.96 3.63-1.75 1.12-3.45 2.21-4.66 3.38C6.68 17.39 6 18.56 6 20v2H4v-2c0-2.1 1.07-3.82 2.5-5.21 1.41-1.38 3.21-2.52 4.96-3.63 1.75-1.12 3.45-2.21 4.66-3.38C17.32 6.61 18 5.44 18 4zm-3.26 10.61c.99.67 1.95 1.39 2.76 2.18C18.93 16.18 20 17.9 20 20v2h-2v-2c0-1.44-.68-2.61-1.88-3.78-.86-.83-2.01-1.63-3.21-2.42zM7 3h10v1l-.06.5H7.06L7 4zm.68 3h8.64c-.24.34-.52.69-.9 1.06l-.51.44H9.07l-.49-.44c-.38-.37-.66-.72-.9-1.06m1.41 10.5h5.84l.49.44c.38.37.66.72.9 1.06H7.68c.24-.34.52-.69.9-1.06zm-2.03 3h9.88l.06.5v1H7v-1z"/></svg>
+
+    </a>
+    LBB — Laboratório de Bioinformática e Biodiversidade
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LBB-UEG" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LBB-UEG
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pesquisa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pesquisa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../equipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../publicacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publicações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutoriais
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutoriais
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acesso remoto com VS Code + GitHub
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acesso remoto com VS Code + GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-voce-vai-ter-no-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que você vai ter no final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-0-antes-de-comecar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 0 — Antes de começar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-1-instalar-o-vs-code-e-a-extensao-remote-ssh-na-sua-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 — Instalar o VS Code e a extensão Remote-SSH (na sua máquina)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1 — Instalar o VS Code e a extensão Remote-SSH (na sua máquina)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-instalar-o-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Instalar o VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-conferir-se-voce-tem-um-cliente-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Conferir se você tem um cliente SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-instalar-a-extensao-remote-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Instalar a extensão Remote-SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-2-chave-no-1-sua-maquina-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2 — Chave nº 1: sua máquina → servidor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 2 — Chave nº 1: sua máquina → servidor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-gerar-o-par-de-chaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Gerar o par de chaves
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ligar-o-ssh-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Ligar o ssh-agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-criar-o-arquivo-de-configuracao-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Criar o arquivo de configuração SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-enviar-sua-chave-publica-para-o-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Enviar sua chave pública para o servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-testar-o-login-sem-senha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Testar o login sem senha
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-3-conectar-pelo-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3 — Conectar pelo VS Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 3 — Conectar pelo VS Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-extensoes-local-vs-remoto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Extensões: local vs. remoto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-espaco-em-disco-e-desempenho-do-nas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Espaço em disco e desempenho do NAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-4-chave-no-2-acesso-ao-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 4 — Chave nº 2: acesso ao GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 4 — Chave nº 2: acesso ao GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-gerar-a-chave-do-github-na-sua-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Gerar a chave do GitHub (na SUA máquina)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-copiar-a-chave-publica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Copiar a chave pública
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-cadastrar-no-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Cadastrar no GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-dizer-ao-git-quem-voce-e-no-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Dizer ao git quem você é (no servidor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-testar-no-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Testar, no servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-alternativa-se-voce-nao-pode-usar-encaminhamento-de-agente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Alternativa: se você não pode usar encaminhamento de agente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-se-a-rede-bloquear-a-porta-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Se a rede bloquear a porta 22
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-5-fluxo-de-trabalho-no-dia-a-dia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 5 — Fluxo de trabalho no dia a dia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 5 — Fluxo de trabalho no dia a dia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-clonar-um-repositorio-existente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Clonar um repositório existente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-criar-um-repositorio-novo-a-partir-de-uma-pasta-no-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Criar um repositório novo a partir de uma pasta no servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-o-ciclo-normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 O ciclo normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-o-que-nao-commitar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 O que NÃO commitar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-jobs-longos-nao-confie-na-aba-do-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Jobs longos: não confie na aba do VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-6-resolucao-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 6 — Resolução de problemas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 6 — Resolução de problemas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-could-not-establish-connection-to-lgbio-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 "Could not establish connection to lgbio" / timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-ainda-pede-senha-mesmo-com-a-chave-configurada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Ainda pede senha, mesmo com a chave configurada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-a-conexao-cai-sozinha-depois-de-alguns-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 A conexão cai sozinha depois de alguns minutos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-git-push-da-permission-denied-publickey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 git push dá "Permission denied (publickey)"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-permissions-0755-are-too-open-this-private-key-will-be-ignored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 "Permissions 0755 are too open. This private key will be ignored."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-o-comando-gh-faz-coisas-estranhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 O comando gh faz coisas estranhas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-o-vs-code-trava-ao-clicar-em-sync-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 O VS Code trava ao clicar em Sync / Pull
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-reinstalar-o-vscode-server-do-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 Reinstalar o vscode-server do zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#69-o-terminal-esta-no-lugar-errado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9 O terminal está no lugar errado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apendice-a-itens-opcionais-para-o-administrador-requer-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apêndice A — Itens opcionais para o administrador (requer sudo)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apendice-b-cartao-de-referencia-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apêndice B — Cartão de referência rápida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contato/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-voce-vai-ter-no-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que você vai ter no final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-0-antes-de-comecar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 0 — Antes de começar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-1-instalar-o-vs-code-e-a-extensao-remote-ssh-na-sua-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 — Instalar o VS Code e a extensão Remote-SSH (na sua máquina)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1 — Instalar o VS Code e a extensão Remote-SSH (na sua máquina)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-instalar-o-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Instalar o VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-conferir-se-voce-tem-um-cliente-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Conferir se você tem um cliente SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-instalar-a-extensao-remote-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Instalar a extensão Remote-SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-2-chave-no-1-sua-maquina-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2 — Chave nº 1: sua máquina → servidor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 2 — Chave nº 1: sua máquina → servidor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-gerar-o-par-de-chaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Gerar o par de chaves
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ligar-o-ssh-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Ligar o ssh-agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-criar-o-arquivo-de-configuracao-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Criar o arquivo de configuração SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-enviar-sua-chave-publica-para-o-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Enviar sua chave pública para o servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-testar-o-login-sem-senha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Testar o login sem senha
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-3-conectar-pelo-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3 — Conectar pelo VS Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 3 — Conectar pelo VS Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-extensoes-local-vs-remoto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Extensões: local vs. remoto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-espaco-em-disco-e-desempenho-do-nas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Espaço em disco e desempenho do NAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-4-chave-no-2-acesso-ao-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 4 — Chave nº 2: acesso ao GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 4 — Chave nº 2: acesso ao GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-gerar-a-chave-do-github-na-sua-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Gerar a chave do GitHub (na SUA máquina)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-copiar-a-chave-publica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Copiar a chave pública
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-cadastrar-no-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Cadastrar no GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-dizer-ao-git-quem-voce-e-no-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Dizer ao git quem você é (no servidor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-testar-no-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Testar, no servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-alternativa-se-voce-nao-pode-usar-encaminhamento-de-agente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Alternativa: se você não pode usar encaminhamento de agente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-se-a-rede-bloquear-a-porta-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Se a rede bloquear a porta 22
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-5-fluxo-de-trabalho-no-dia-a-dia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 5 — Fluxo de trabalho no dia a dia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 5 — Fluxo de trabalho no dia a dia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-clonar-um-repositorio-existente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Clonar um repositório existente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-criar-um-repositorio-novo-a-partir-de-uma-pasta-no-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Criar um repositório novo a partir de uma pasta no servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-o-ciclo-normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 O ciclo normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-o-que-nao-commitar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 O que NÃO commitar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-jobs-longos-nao-confie-na-aba-do-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Jobs longos: não confie na aba do VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-6-resolucao-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 6 — Resolução de problemas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 6 — Resolução de problemas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-could-not-establish-connection-to-lgbio-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 "Could not establish connection to lgbio" / timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-ainda-pede-senha-mesmo-com-a-chave-configurada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Ainda pede senha, mesmo com a chave configurada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-a-conexao-cai-sozinha-depois-de-alguns-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 A conexão cai sozinha depois de alguns minutos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-git-push-da-permission-denied-publickey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 git push dá "Permission denied (publickey)"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-permissions-0755-are-too-open-this-private-key-will-be-ignored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 "Permissions 0755 are too open. This private key will be ignored."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-o-comando-gh-faz-coisas-estranhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 O comando gh faz coisas estranhas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-o-vs-code-trava-ao-clicar-em-sync-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 O VS Code trava ao clicar em Sync / Pull
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-reinstalar-o-vscode-server-do-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 Reinstalar o vscode-server do zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#69-o-terminal-esta-no-lugar-errado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9 O terminal está no lugar errado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apendice-a-itens-opcionais-para-o-administrador-requer-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apêndice A — Itens opcionais para o administrador (requer sudo)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apendice-b-cartao-de-referencia-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apêndice B — Cartão de referência rápida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="acesso-remoto-ao-servidor-do-lgbio-pelo-vs-code-configuracao-do-github">Acesso remoto ao servidor do LGBio pelo VS Code + configuração do GitHub<a class="headerlink" href="#acesso-remoto-ao-servidor-do-lgbio-pelo-vs-code-configuracao-do-github" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Sobre este tutorial</p>
+<p>Este guia foi escrito para o servidor do <strong>Laboratório de Genética &amp;
+Biodiversidade (LGBio/UFG)</strong>, utilizado por membros do LBB em
+colaboração. Os dados de conexão (endereço, porta, caminhos de
+diretório) são específicos daquele servidor — mas o procedimento
+(chaves SSH, Remote-SSH no VS Code, encaminhamento de agente para o
+GitHub) se aplica a qualquer servidor Linux.</p>
+</div>
+<p><strong>Laboratório de Genética &amp; Biodiversidade (LGBio) — Universidade Federal de Goiás</strong></p>
+<p>Público: alunos com conta no servidor (home no NAS, em <code>/media/lgbio-nas1/</code>).
+Tempo estimado: 30–40 min na primeira vez. Depois, conectar é um clique.</p>
+<hr />
+<h2 id="o-que-voce-vai-ter-no-final">O que você vai ter no final<a class="headerlink" href="#o-que-voce-vai-ter-no-final" title="Permanent link">&para;</a></h2>
+<ol>
+<li>VS Code na sua máquina abrindo pastas <strong>que ficam no servidor</strong>, com terminal integrado rodando lá.</li>
+<li>Login sem digitar senha (chave SSH).</li>
+<li><code>git push</code> e <code>git pull</code> funcionando de dentro do servidor, autenticando na sua conta do GitHub.</li>
+</ol>
+<p>Entenda a arquitetura antes de começar, porque é a fonte de 90% da confusão:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    SUA MÁQUINA                        SERVIDOR LGBio                    GITHUB
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  ┌──────────────┐                  ┌──────────────────┐            ┌──────────┐
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  │   VS Code    │──── SSH ────────▶│  vscode-server   │            │  repos   │
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  │              │   chave nº 1     │  git, python,    │            │          │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  │  ssh-agent   │                  │  seus dados      │            │          │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  │  ┌────────┐  │                  │        │         │            │          │
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  │  │chave 2 │··│···· encaminhada ·│········▼········ │ ····SSH···▶│          │
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  │  └────────┘  │   (agent fwd)    │  git push/pull   │  chave nº 2│          │
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  └──────────────┘                  └──────────────────┘            └──────────┘
+</code></pre></div>
+<p><strong>As duas chaves ficam na sua máquina.</strong> Nenhuma chave privada é gravada no servidor:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Chave nº 1</th>
+<th>Chave nº 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Criada onde?</td>
+<td>Na sua máquina</td>
+<td>Na sua máquina</td>
+</tr>
+<tr>
+<td>Autentica você em</td>
+<td>Servidor LGBio</td>
+<td>GitHub</td>
+</tr>
+<tr>
+<td>A parte <strong>pública</strong> vai para</td>
+<td><code>~/.ssh/authorized_keys</code> no servidor</td>
+<td>Configurações da sua conta GitHub</td>
+</tr>
+<tr>
+<td>A parte <strong>privada</strong></td>
+<td>nunca sai da sua máquina</td>
+<td>nunca sai da sua máquina</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Por que a chave do GitHub não fica no servidor?</strong> Porque no LGBio ela simplesmente <strong>não funcionaria</strong> lá. Os <em>homes</em> em <code>/media/lgbio-nas1/</code> são montagens de rede (CIFS/SMB) configuradas com permissão fixa <code>0755</code> em todo arquivo. O OpenSSH <strong>recusa</strong> chave privada legível por outros: <code>Permissions 0755 are too open. This private key will be ignored.</code> Verificamos e <strong>todas</strong> as chaves privadas hoje existentes nos <em>homes</em> do NAS estão em <code>0755</code> — ou seja, inutilizáveis. O encaminhamento de agente resolve isso de forma definitiva, e como efeito colateral é mais seguro: sua chave nunca toca o disco de um servidor compartilhado.</p>
+</blockquote>
+<hr />
+<h2 id="parte-0-antes-de-comecar">Parte 0 — Antes de começar<a class="headerlink" href="#parte-0-antes-de-comecar" title="Permanent link">&para;</a></h2>
+<p>Você precisa ter em mãos:</p>
+<ul>
+<li><strong>Seu login no servidor</strong> e a <strong>senha inicial</strong>, fornecidos pelo responsável do laboratório.</li>
+<li>Uma conta no GitHub (<a href="https://github.com/signup">github.com/signup</a> se ainda não tiver).</li>
+</ul>
+<p>Dados de conexão:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endereço</td>
+<td><code>lg.bio.br</code></td>
+</tr>
+<tr>
+<td>Porta SSH</td>
+<td><code>53846</code> (não é a 22!)</td>
+</tr>
+<tr>
+<td>Usuário</td>
+<td>seu login (ex.: <code>maria.silva</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Atenção ao formato do login.</strong> O servidor tem dois conjuntos históricos de contas para as mesmas pessoas: um com ponto (<code>maria.silva</code>) e um sem separador (<code>mariasilva</code>). São contas <strong>diferentes</strong>, com <em>homes</em> diferentes. As contas com <em>home</em> no NAS são as <strong>com ponto</strong>. Use exatamente o login que te passaram — se errar, você loga numa conta vazia e acha que perdeu seus arquivos.</p>
+<p><strong>Não tente adivinhar o caminho do seu <em>home</em>.</strong> O nome da pasta no NAS <strong>não</strong> segue o login de forma consistente: de 106 contas, 42 divergem (<code>amanda.melo</code> tem <em>home</em> em <code>amandamelo</code>; já <code>luiz.baptista</code> tem em <code>luiz.baptista</code>). Ao logar você já cai no lugar certo. Para descobrir o caminho, rode no servidor:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+</code></pre></div>
+<p>Nos exemplos deste tutorial escrevemos <code>/media/lgbio-nas1/mariasilva</code> — troque pelo que <strong>esse comando</strong> devolver, não pelo que você imagina que seja.</p>
+</blockquote>
+<hr />
+<h2 id="parte-1-instalar-o-vs-code-e-a-extensao-remote-ssh-na-sua-maquina">Parte 1 — Instalar o VS Code e a extensão Remote-SSH (na sua máquina)<a class="headerlink" href="#parte-1-instalar-o-vs-code-e-a-extensao-remote-ssh-na-sua-maquina" title="Permanent link">&para;</a></h2>
+<h3 id="11-instalar-o-vs-code">1.1 Instalar o VS Code<a class="headerlink" href="#11-instalar-o-vs-code" title="Permanent link">&para;</a></h3>
+<p>Baixe em <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a> e instale normalmente.</p>
+<ul>
+<li><strong>Windows:</strong> no instalador, marque a opção <em>"Add to PATH"</em>.</li>
+<li><strong>macOS:</strong> arraste para a pasta Aplicativos.</li>
+<li><strong>Linux (Ubuntu/Debian):</strong> baixe o <code>.deb</code> e instale com <code>sudo apt install ./code_*.deb</code>.</li>
+</ul>
+<h3 id="12-conferir-se-voce-tem-um-cliente-ssh">1.2 Conferir se você tem um cliente SSH<a class="headerlink" href="#12-conferir-se-voce-tem-um-cliente-ssh" title="Permanent link">&para;</a></h3>
+<p>Abra um terminal — <strong>PowerShell</strong> no Windows, <strong>Terminal</strong> no macOS/Linux — e rode:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh<span class="w"> </span>-V
+</code></pre></div>
+<p>Deve aparecer algo como <code>OpenSSH_9.x</code>. Se der "comando não encontrado":</p>
+<ul>
+<li><strong>Windows 10/11:</strong> Configurações → Sistema → Recursos opcionais → Adicionar recurso → <em>Cliente OpenSSH</em>.</li>
+<li><strong>Linux:</strong> <code>sudo apt install openssh-client</code></li>
+<li><strong>macOS:</strong> já vem instalado; confirme que você está no Terminal.</li>
+</ul>
+<blockquote>
+<p>Não use PuTTY. A extensão Remote-SSH do VS Code não funciona com ele.</p>
+</blockquote>
+<h3 id="13-instalar-a-extensao-remote-ssh">1.3 Instalar a extensão Remote-SSH<a class="headerlink" href="#13-instalar-a-extensao-remote-ssh" title="Permanent link">&para;</a></h3>
+<p>No VS Code: ícone de <strong>Extensões</strong> (<code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>), busque <strong>Remote - SSH</strong> e instale a da Microsoft (identificador <code>ms-vscode-remote.remote-ssh</code>).</p>
+<hr />
+<h2 id="parte-2-chave-no-1-sua-maquina-servidor">Parte 2 — Chave nº 1: sua máquina → servidor<a class="headerlink" href="#parte-2-chave-no-1-sua-maquina-servidor" title="Permanent link">&para;</a></h2>
+<h3 id="21-gerar-o-par-de-chaves">2.1 Gerar o par de chaves<a class="headerlink" href="#21-gerar-o-par-de-chaves" title="Permanent link">&para;</a></h3>
+<p>No terminal da <strong>sua máquina</strong> (não no servidor):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"seunome@lgbio"</span><span class="w"> </span>-f<span class="w"> </span>~/.ssh/id_lgbio
+</code></pre></div>
+<p>No Windows, se o <code>~</code> der erro de caminho, use:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="n">-C</span> <span class="s2">"seunome@lgbio"</span> <span class="o">-f</span> <span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">id_lgbio</span>
+</code></pre></div>
+<p>Duas perguntas vão aparecer:</p>
+<ul>
+<li><strong><code>Enter passphrase</code></strong> — digite uma senha para proteger a chave. <strong>Coloque.</strong> Se seu notebook for roubado, a chave sozinha não dá acesso ao servidor. Você não vai digitar isso toda hora (ver 2.2).</li>
+<li><strong><code>Enter same passphrase again</code></strong> — repita.</li>
+</ul>
+<p>Resultado: dois arquivos.</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>O que é</th>
+<th>Pode compartilhar?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.ssh/id_lgbio</code></td>
+<td>chave <strong>privada</strong></td>
+<td><strong>NUNCA.</strong> Não manda no WhatsApp, não commita, não copia para o servidor.</td>
+</tr>
+<tr>
+<td><code>~/.ssh/id_lgbio.pub</code></td>
+<td>chave <strong>pública</strong></td>
+<td>Sim, é feita para ser distribuída.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-ligar-o-ssh-agent">2.2 Ligar o ssh-agent<a class="headerlink" href="#22-ligar-o-ssh-agent" title="Permanent link">&para;</a></h3>
+<p>O agente guarda suas chaves destravadas na memória. Ele é <strong>obrigatório</strong> neste tutorial — é o que vai levar sua chave do GitHub até o servidor na Parte 4.</p>
+<p><strong>Windows</strong> (PowerShell como Administrador, uma única vez):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">Set-Service</span> <span class="n">ssh-agent</span> <span class="n">-StartupType</span> <span class="n">Automatic</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">Start-Service</span> <span class="n">ssh-agent</span>
+</code></pre></div>
+<p>Depois, no PowerShell normal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ssh-add</span> <span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">id_lgbio</span>
+</code></pre></div>
+<p><strong>macOS:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ssh-add<span class="w"> </span>--apple-use-keychain<span class="w"> </span>~/.ssh/id_lgbio
+</code></pre></div>
+<p><strong>Linux:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_lgbio
+</code></pre></div>
+<p>Confira o que está carregado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ssh-add<span class="w"> </span>-l
+</code></pre></div>
+<h3 id="23-criar-o-arquivo-de-configuracao-ssh">2.3 Criar o arquivo de configuração SSH<a class="headerlink" href="#23-criar-o-arquivo-de-configuracao-ssh" title="Permanent link">&para;</a></h3>
+<p>É o que faz o VS Code enxergar o servidor por um apelido curto. Edite (ou crie):</p>
+<ul>
+<li><strong>Windows:</strong> <code>C:\Users\SEU_USUARIO\.ssh\config</code></li>
+<li><strong>macOS/Linux:</strong> <code>~/.ssh/config</code></li>
+</ul>
+<p>Pelo VS Code: <code>Ctrl+Shift+P</code> / <code>Cmd+Shift+P</code> → <code>Remote-SSH: Open SSH Configuration File</code> → escolha o arquivo na sua pasta de usuário.</p>
+<p>Cole o bloco abaixo, <strong>trocando <code>maria.silva</code> pelo seu login</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Host lgbio
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    HostName lg.bio.br
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    Port 53846
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    User maria.silva
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    IdentityFile ~/.ssh/id_lgbio
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    IdentitiesOnly yes
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    ForwardAgent yes
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    ServerAliveInterval 60
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    ServerAliveCountMax 5
+</code></pre></div>
+<p>O que cada linha faz:</p>
+<ul>
+<li><code>Host lgbio</code> — o apelido. A partir daqui, <code>ssh lgbio</code> basta.</li>
+<li><code>IdentitiesOnly yes</code> — força usar <em>só</em> essa chave. Sem isso o SSH oferece todas as chaves que encontrar, e como o servidor tem <strong>fail2ban</strong> (ver 2.5), isso pode te bloquear.</li>
+<li><code>ForwardAgent yes</code> — <strong>a linha decisiva.</strong> Encaminha seu agente para o servidor, permitindo que o <code>git</code> de lá use a chave do GitHub que está aqui. Sem ela, a Parte 4 não funciona.</li>
+<li><code>ServerAliveInterval 60</code> — manda um sinal por minuto para a conexão não cair. Essencial no VS Code, que mantém sessões abertas por horas.</li>
+</ul>
+<p>No Windows, se <code>~</code> der problema, use o caminho completo: <code>IdentityFile C:\Users\SEU_USUARIO\.ssh\id_lgbio</code>.</p>
+<blockquote>
+<p><strong>Sobre o <code>ForwardAgent</code>:</strong> enquanto você está conectado, o <code>root</code> do servidor tem, tecnicamente, como usar seu agente. É um servidor de laboratório administrado por gente conhecida, e o risco é bem menor que o de deixar uma chave privada permanentemente gravada num disco compartilhado. Mas você deve saber disso. Se preferir não encaminhar, veja a alternativa em 4.6.</p>
+</blockquote>
+<h3 id="24-enviar-sua-chave-publica-para-o-servidor">2.4 Enviar sua chave pública para o servidor<a class="headerlink" href="#24-enviar-sua-chave-publica-para-o-servidor" title="Permanent link">&para;</a></h3>
+<p>Única vez em que você usa a senha da conta.</p>
+<p><strong>macOS/Linux:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ssh-copy-id<span class="w"> </span>-i<span class="w"> </span>~/.ssh/id_lgbio.pub<span class="w"> </span>-p<span class="w"> </span><span class="m">53846</span><span class="w"> </span>maria.silva@lg.bio.br
+</code></pre></div>
+<p><strong>Windows</strong> — não existe <code>ssh-copy-id</code>. Rode no PowerShell (uma linha só):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">type </span><span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">id_lgbio</span><span class="p">.</span><span class="n">pub</span> <span class="p">|</span> <span class="n">ssh</span> <span class="n">-p</span> <span class="n">53846</span> <span class="n">maria</span><span class="p">.</span><span class="n">silva</span><span class="nv">@lg</span><span class="p">.</span><span class="n">bio</span><span class="p">.</span><span class="n">br</span> <span class="s2">"mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</span>
+</code></pre></div>
+<p>Vai pedir a <strong>senha da sua conta no servidor</strong>. Digite — não aparece nada na tela enquanto você digita, é normal.</p>
+<blockquote>
+<p><strong>Não se assuste se as permissões continuarem <code>755</code>.</strong> No NAS elas são fixas e o <code>chmod</code> não muda nada de forma permanente. Para o <code>authorized_keys</code> isso <strong>não impede o login</strong>: o <code>sshd</code> é rigoroso com chave <em>privada</em>, não com a pública. É exatamente por isso que a chave do GitHub não pode morar aqui.</p>
+</blockquote>
+<h3 id="25-testar-o-login-sem-senha">2.5 Testar o login sem senha<a class="headerlink" href="#25-testar-o-login-sem-senha" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ssh<span class="w"> </span>lgbio
+</code></pre></div>
+<p>Na primeira vez aparece um aviso sobre a autenticidade do host e um <em>fingerprint</em>. Digite <code>yes</code>. Deu certo se você entrar <strong>sem digitar senha</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>maria.silva@lgbio-ProLiant-DL580-Gen10:/media/lgbio-nas1/mariasilva$
+</code></pre></div>
+<p>Confirme que o agente chegou junto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ssh-add<span class="w"> </span>-l
+</code></pre></div>
+<p>Se listar sua chave, o encaminhamento está funcionando. Se disser "Could not open a connection to your authentication agent", revise <code>ForwardAgent yes</code> no <code>~/.ssh/config</code> e o passo 2.2.</p>
+<p>Digite <code>exit</code> para sair.</p>
+<blockquote>
+<p><strong>Cuidado com tentativas erradas.</strong> O servidor roda <code>fail2ban</code>: <strong>5 falhas de autenticação em 10 minutos bloqueiam seu IP por 10 minutos.</strong> Como o VS Code abre várias conexões SSH ao mesmo tempo, uma configuração errada gasta esse orçamento rápido. Se começar a levar "Connection refused" ou timeout depois de errar a senha algumas vezes, <strong>espere 10 minutos</strong>. Insistir só aumenta o bloqueio.</p>
+</blockquote>
+<hr />
+<h2 id="parte-3-conectar-pelo-vs-code">Parte 3 — Conectar pelo VS Code<a class="headerlink" href="#parte-3-conectar-pelo-vs-code" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>Ctrl+Shift+P</code> / <code>Cmd+Shift+P</code> → <strong><code>Remote-SSH: Connect to Host...</code></strong></li>
+<li>Escolha <strong><code>lgbio</code></strong> (aparece porque você criou o <code>~/.ssh/config</code>).</li>
+<li>Abre uma janela nova. Na primeira vez o VS Code instala o <em>vscode-server</em> no seu <em>home</em> — 1 a 3 minutos, com progresso na barra de status. Depois é quase instantâneo.</li>
+<li>Terminado, o canto <strong>inferior esquerdo</strong> mostra <code>SSH: lgbio</code>. É seu indicador de que você está no servidor.</li>
+<li><strong>File → Open Folder</strong> e escolha sua pasta de trabalho. Descubra o caminho com <code>echo $HOME</code> — algo como <code>/media/lgbio-nas1/mariasilva/meuprojeto</code>.</li>
+<li><strong>Terminal → New Terminal</strong> (<code>Ctrl+</code> <code>`</code>). Esse terminal roda <strong>no servidor</strong>, com os 144 núcleos disponíveis.</li>
+</ol>
+<p>Onde o terminal está rodando? Digite <code>hostname</code>. Se responder <code>lgbio-ProLiant-DL580-Gen10</code>, é o servidor.</p>
+<h3 id="31-extensoes-local-vs-remoto">3.1 Extensões: local vs. remoto<a class="headerlink" href="#31-extensoes-local-vs-remoto" title="Permanent link">&para;</a></h3>
+<p>Ao conectar, o VS Code separa as extensões em dois grupos — isso confunde todo mundo no começo:</p>
+<ul>
+<li>Temas, atalhos, aparência → ficam <strong>locais</strong>, funcionam automaticamente.</li>
+<li>Python, Jupyter, R, linters → precisam ser instaladas <strong>no servidor</strong>. No painel de Extensões, clique em <strong>"Install in SSH: lgbio"</strong>.</li>
+</ul>
+<p>Instale no lado remoto pelo menos:</p>
+<ul>
+<li><strong>Python</strong> (<code>ms-python.python</code>) — interpretador, debug, seleção de ambiente conda</li>
+<li><strong>Jupyter</strong> (<code>ms-toolsai.jupyter</code>) — notebooks rodando no servidor</li>
+<li><strong>R</strong> (<code>REditorSupport.r</code>) — se você usa R</li>
+</ul>
+<h3 id="32-espaco-em-disco-e-desempenho-do-nas">3.2 Espaço em disco e desempenho do NAS<a class="headerlink" href="#32-espaco-em-disco-e-desempenho-do-nas" title="Permanent link">&para;</a></h3>
+<p>Duas coisas específicas do nosso ambiente:</p>
+<p><strong>Espaço.</strong> O <code>vscode-server</code> mais extensões ocupam de <strong>200 MB a mais de 2 GB</strong> no seu <em>home</em>. O volume do NAS está com <strong>97% de uso</strong> (3,5 TB livres de 102 TB). Confira o seu consumo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>df<span class="w"> </span>-h<span class="w"> </span>~
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>du<span class="w"> </span>-sh<span class="w"> </span>~/.vscode-server
+</code></pre></div>
+<p>Para limpar versões antigas acumuladas (seguro — o VS Code rebaixa o que precisar na próxima conexão):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># desconecte o VS Code primeiro, e então, por SSH normal:</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/.vscode-server
+</code></pre></div>
+<p><strong>Desempenho.</strong> Seu <em>home</em> é um sistema de arquivos de rede, montado com blocos pequenos (<code>rsize=8192</code>). Operações com muitos arquivos pequenos — <code>conda install</code>, <code>git status</code> em repositório grande, indexação do Python — ficam bem mais lentas que em disco local. Isso é do NAS, não do VS Code. Se uma análise gera milhares de arquivos intermediários, converse com o responsável sobre usar um diretório de trabalho em disco local e manter no <em>home</em> apenas código e resultados finais.</p>
+<hr />
+<h2 id="parte-4-chave-no-2-acesso-ao-github">Parte 4 — Chave nº 2: acesso ao GitHub<a class="headerlink" href="#parte-4-chave-no-2-acesso-ao-github" title="Permanent link">&para;</a></h2>
+<p>Nesta parte você cria a chave <strong>na sua máquina</strong> e ela é usada no servidor através do encaminhamento de agente. Nada de chave privada no NAS.</p>
+<h3 id="41-gerar-a-chave-do-github-na-sua-maquina">4.1 Gerar a chave do GitHub (na SUA máquina)<a class="headerlink" href="#41-gerar-a-chave-do-github-na-sua-maquina" title="Permanent link">&para;</a></h3>
+<p>Abra um terminal <strong>local</strong> — não o terminal do VS Code remoto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"seuemail@exemplo.com"</span><span class="w"> </span>-f<span class="w"> </span>~/.ssh/id_github
+</code></pre></div>
+<p>Coloque uma passphrase. Depois carregue no agente:</p>
+<p><strong>Windows:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">ssh-add</span> <span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">id_github</span>
+</code></pre></div></p>
+<p><strong>macOS:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>ssh-add<span class="w"> </span>--apple-use-keychain<span class="w"> </span>~/.ssh/id_github
+</code></pre></div></p>
+<p><strong>Linux:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ssh-add<span class="w"> </span>~/.ssh/id_github
+</code></pre></div></p>
+<p>Confira que as <strong>duas</strong> chaves estão carregadas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ssh-add<span class="w"> </span>-l
+</code></pre></div>
+<p>Devem aparecer duas linhas: a <code>id_lgbio</code> e a <code>id_github</code>.</p>
+<h3 id="42-copiar-a-chave-publica">4.2 Copiar a chave pública<a class="headerlink" href="#42-copiar-a-chave-publica" title="Permanent link">&para;</a></h3>
+<p>Ainda na sua máquina:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># macOS/Linux</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cat<span class="w"> </span>~/.ssh/id_github.pub
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># Windows</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="nb">type</span><span class="w"> </span><span class="nv">$env</span>:USERPROFILE<span class="se">\.</span>ssh<span class="se">\i</span>d_github.pub
+</code></pre></div>
+<p>Copie a linha inteira, do <code>ssh-ed25519</code> até o comentário final:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... seuemail@exemplo.com
+</code></pre></div>
+<blockquote>
+<p>Confira que você copiou o arquivo com <code>.pub</code>. Se a saída começar com <code>-----BEGIN OPENSSH PRIVATE KEY-----</code>, você pegou a chave <strong>privada</strong> — pare, não cole isso em lugar nenhum, e rode o comando de novo com o <code>.pub</code>.</p>
+</blockquote>
+<h3 id="43-cadastrar-no-github">4.3 Cadastrar no GitHub<a class="headerlink" href="#43-cadastrar-no-github" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Acesse <a href="https://github.com/settings/keys">github.com/settings/keys</a>, logado.</li>
+<li><strong>New SSH key</strong>.</li>
+<li><strong>Title:</strong> algo que identifique a origem, ex. <code>Notebook Maria — LGBio</code>. Isso importa: um dia você vai querer saber qual chave revogar.</li>
+<li><strong>Key type:</strong> <code>Authentication Key</code>.</li>
+<li><strong>Key:</strong> cole a linha do passo 4.2.</li>
+<li><strong>Add SSH key</strong> (o GitHub pede sua senha).</li>
+</ol>
+<h3 id="44-dizer-ao-git-quem-voce-e-no-servidor">4.4 Dizer ao git quem você é (no servidor)<a class="headerlink" href="#44-dizer-ao-git-quem-voce-e-no-servidor" title="Permanent link">&para;</a></h3>
+<p>Agora sim, no terminal do VS Code <strong>remoto</strong>. Sem isso o git recusa criar commits:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Maria Silva"</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"maria@exemplo.com"</span>
+</code></pre></div>
+<p>Use <strong>o mesmo e-mail cadastrado no GitHub</strong> — é assim que seus commits são vinculados ao seu perfil.</p>
+<p>O git do servidor é a versão 2.25.1, que sempre cria repositório novo com o branch chamado <code>master</code>. Como o GitHub usa <code>main</code>, deixe isto configurado para lembrar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>init.defaultBranch<span class="w"> </span>main
+</code></pre></div>
+<blockquote>
+<p>Essa configuração é <strong>ignorada</strong> pelo git 2.25.1 — ela só passa a valer se o servidor for atualizado. Até lá, você precisa renomear o branch manualmente (ver 5.2). Deixamos configurado para não ter que mudar nada quando a atualização acontecer.</p>
+</blockquote>
+<p>Confira tudo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--list
+</code></pre></div>
+<h3 id="45-testar-no-servidor">4.5 Testar, no servidor<a class="headerlink" href="#45-testar-no-servidor" title="Permanent link">&para;</a></h3>
+<p>No terminal remoto do VS Code:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
+</code></pre></div>
+<p>Na primeira vez ele pergunta sobre o <em>fingerprint</em> do <code>github.com</code>. Antes de aceitar, compare com a lista oficial em <a href="https://docs.github.com/authentication/keeping-your-account-secure/githubs-ssh-key-fingerprints">docs.github.com — SSH key fingerprints</a>. Se bater, digite <code>yes</code>.</p>
+<p>Resposta esperada:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>Hi mariasilva! You've successfully authenticated, but GitHub does not provide shell access.
+</code></pre></div>
+<p>Isso é <strong>sucesso</strong> — o GitHub não dá shell, ele só confirmou sua identidade. Repare no detalhe: você está <strong>no servidor</strong>, usando uma chave que está <strong>na sua máquina</strong>. É o encaminhamento de agente funcionando.</p>
+<p>Se aparecer <code>Permission denied (publickey)</code>, vá para a seção 6.4.</p>
+<h3 id="46-alternativa-se-voce-nao-pode-usar-encaminhamento-de-agente">4.6 Alternativa: se você não pode usar encaminhamento de agente<a class="headerlink" href="#46-alternativa-se-voce-nao-pode-usar-encaminhamento-de-agente" title="Permanent link">&para;</a></h3>
+<p>Se por algum motivo o encaminhamento não for viável, a opção é o <strong>HTTPS com token</strong>, e não gravar chave no NAS:</p>
+<ol>
+<li>Gere um <em>Fine-grained personal access token</em> em <a href="https://github.com/settings/tokens">github.com/settings/tokens</a>, com escopo apenas nos repositórios que você precisa e permissão de <em>Contents: Read and write</em>.</li>
+<li>No servidor, use URL HTTPS: <code>git clone https://github.com/mariasilva/projeto.git</code></li>
+<li>Quando o git pedir senha, cole o token.</li>
+</ol>
+<p>Para não digitar o token a cada operação, você pode guardá-lo em cache temporário (uma hora):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>credential.helper<span class="w"> </span><span class="s1">'cache --timeout=3600'</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Não use <code>credential.helper store</code></strong> no servidor: ele grava o token em texto puro em <code>~/.git-credentials</code>, e no NAS esse arquivo fica com permissão <code>0755</code> — legível por outros usuários. O <code>cache</code> mantém em memória e é a escolha correta aqui.</p>
+</blockquote>
+<h3 id="47-se-a-rede-bloquear-a-porta-22">4.7 Se a rede bloquear a porta 22<a class="headerlink" href="#47-se-a-rede-bloquear-a-porta-22" title="Permanent link">&para;</a></h3>
+<p>Algumas redes bloqueiam SSH na porta 22. O GitHub oferece a 443 como alternativa (testada e funcionando a partir do servidor do LGBio). Adicione ao <code>~/.ssh/config</code> <strong>do servidor</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>Host github.com
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    HostName ssh.github.com
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    Port 443
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    User git
+</code></pre></div>
+<hr />
+<h2 id="parte-5-fluxo-de-trabalho-no-dia-a-dia">Parte 5 — Fluxo de trabalho no dia a dia<a class="headerlink" href="#parte-5-fluxo-de-trabalho-no-dia-a-dia" title="Permanent link">&para;</a></h2>
+<h3 id="51-clonar-um-repositorio-existente">5.1 Clonar um repositório existente<a class="headerlink" href="#51-clonar-um-repositorio-existente" title="Permanent link">&para;</a></h3>
+<p>Use sempre a URL <strong>SSH</strong> (começa com <code>git@github.com:</code>), não a HTTPS. No GitHub: botão verde <strong>Code</strong> → aba <strong>SSH</strong> → copiar.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">cd</span><span class="w"> </span>~<span class="w">                       </span><span class="c1"># seu home no NAS</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mariasilva/meu-projeto.git
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="nb">cd</span><span class="w"> </span>meu-projeto
+</code></pre></div>
+<p>Depois, no VS Code: <strong>File → Open Folder</strong> → selecione <code>meu-projeto</code>. A aba <strong>Source Control</strong> (<code>Ctrl+Shift+G</code>) passa a mostrar suas alterações graficamente.</p>
+<h3 id="52-criar-um-repositorio-novo-a-partir-de-uma-pasta-no-servidor">5.2 Criar um repositório novo a partir de uma pasta no servidor<a class="headerlink" href="#52-criar-um-repositorio-novo-a-partir-de-uma-pasta-no-servidor" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nb">cd</span><span class="w"> </span>~/minha-analise
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>git<span class="w"> </span>init
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>git<span class="w"> </span>add<span class="w"> </span>.
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Primeiro commit"</span>
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>git<span class="w"> </span>branch<span class="w"> </span>-m<span class="w"> </span>main
+</code></pre></div>
+<blockquote>
+<p><strong>Por que o <code>git branch -m main</code>?</strong> O git do servidor é a versão <strong>2.25.1</strong>, anterior à opção <code>init.defaultBranch</code>. Testamos: <code>git init</code> cria <code>master</code> mesmo com a configuração global definida, e <code>--initial-branch</code> retorna "unknown option". O <code>git branch -m main</code> tem que vir <strong>depois</strong> do primeiro commit — antes disso o branch ainda não existe de fato e o comando falha com <code>refname refs/heads/master not found</code>.</p>
+</blockquote>
+<p>Crie o repositório vazio no GitHub (<a href="https://github.com/new">github.com/new</a>), <strong>sem</strong> README nem <code>.gitignore</code>, e conecte:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>git@github.com:mariasilva/minha-analise.git
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div>
+<h3 id="53-o-ciclo-normal">5.3 O ciclo normal<a class="headerlink" href="#53-o-ciclo-normal" title="Permanent link">&para;</a></h3>
+<p>Pelo VS Code, aba <strong>Source Control</strong>: escreva a mensagem, <code>Ctrl+Enter</code> para commitar, botão <strong>Sync Changes</strong> para enviar. Pelo terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>git<span class="w"> </span>status<span class="w">                      </span><span class="c1"># o que mudou</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>git<span class="w"> </span>add<span class="w"> </span>arquivo.py<span class="w">              </span><span class="c1"># selecionar</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"mensagem clara"</span><span class="w">  </span><span class="c1"># registrar</span>
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>git<span class="w"> </span>push<span class="w">                        </span><span class="c1"># enviar ao GitHub</span>
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>git<span class="w"> </span>pull<span class="w">                        </span><span class="c1"># trazer alterações</span>
+</code></pre></div>
+<h3 id="54-o-que-nao-commitar">5.4 O que NÃO commitar<a class="headerlink" href="#54-o-que-nao-commitar" title="Permanent link">&para;</a></h3>
+<p>Crítico num servidor de bioinformática: o GitHub limita 100 MB por arquivo e não é lugar para dados brutos. Crie um <code>.gitignore</code> na raiz do projeto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a># Dados brutos e intermediários — ficam no servidor, não no GitHub
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>*.fastq
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>*.fastq.gz
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>*.fq.gz
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>*.bam
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>*.sam
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a>*.cram
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a>*.vcf.gz
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>*.sra
+<a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a>data/
+<a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a>raw/
+<a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a>resultados/
+<a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a>
+<a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a># Ambientes e caches
+<a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a>__pycache__/
+<a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a>*.pyc
+<a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a>.venv/
+<a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a>.Rhistory
+<a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a>.RData
+<a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a>.ipynb_checkpoints/
+<a id="__codelineno-36-21" name="__codelineno-36-21" href="#__codelineno-36-21"></a>
+<a id="__codelineno-36-22" name="__codelineno-36-22" href="#__codelineno-36-22"></a># Credenciais — NUNCA
+<a id="__codelineno-36-23" name="__codelineno-36-23" href="#__codelineno-36-23"></a>*.pem
+<a id="__codelineno-36-24" name="__codelineno-36-24" href="#__codelineno-36-24"></a>*.key
+<a id="__codelineno-36-25" name="__codelineno-36-25" href="#__codelineno-36-25"></a>.env
+</code></pre></div>
+<blockquote>
+<p>O servidor <strong>não tem git-lfs instalado</strong>. Não conte com ele para arquivos grandes: mantenha os dados no NAS e versione apenas código, scripts e resultados pequenos (tabelas, figuras).</p>
+</blockquote>
+<h3 id="55-jobs-longos-nao-confie-na-aba-do-vs-code">5.5 Jobs longos: não confie na aba do VS Code<a class="headerlink" href="#55-jobs-longos-nao-confie-na-aba-do-vs-code" title="Permanent link">&para;</a></h3>
+<p>Se você fechar o VS Code ou a conexão cair, processos lançados no terminal integrado podem morrer. Para análises de horas, use <code>tmux</code> (já instalado):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>tmux<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>minha_analise<span class="w">     </span><span class="c1"># cria a sessão</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="c1"># rode seu comando aqui</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="c1"># Ctrl+B, depois D  → sai deixando rodando</span>
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>tmux<span class="w"> </span>attach<span class="w"> </span>-t<span class="w"> </span>minha_analise<span class="w">  </span><span class="c1"># volta depois, até de outro computador</span>
+</code></pre></div>
+<blockquote>
+<p>Um detalhe do encaminhamento de agente: dentro do <code>tmux</code> o endereço do agente pode ficar desatualizado ao reconectar, e o <code>git push</code> para de funcionar com "Permission denied". Se isso acontecer, saia e volte ao <code>tmux</code>, ou faça o <code>push</code> num terminal novo, fora dele.</p>
+</blockquote>
+<hr />
+<h2 id="parte-6-resolucao-de-problemas">Parte 6 — Resolução de problemas<a class="headerlink" href="#parte-6-resolucao-de-problemas" title="Permanent link">&para;</a></h2>
+<h3 id="61-could-not-establish-connection-to-lgbio-timeout">6.1 "Could not establish connection to lgbio" / timeout<a class="headerlink" href="#61-could-not-establish-connection-to-lgbio-timeout" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>ssh<span class="w"> </span>-v<span class="w"> </span>lgbio<span class="w">       </span><span class="c1"># -v mostra exatamente onde falha</span>
+</code></pre></div>
+<ul>
+<li>Confirme que a porta no <code>~/.ssh/config</code> é <strong>53846</strong>, não 22. É o erro mais comum.</li>
+<li>Está numa rede que bloqueia portas altas? Teste pelo 4G do celular para isolar.</li>
+<li>Errou senha ou chave várias vezes nos últimos 10 minutos? O fail2ban pode ter bloqueado seu IP. <strong>Espere 10 minutos.</strong></li>
+</ul>
+<h3 id="62-ainda-pede-senha-mesmo-com-a-chave-configurada">6.2 Ainda pede senha, mesmo com a chave configurada<a class="headerlink" href="#62-ainda-pede-senha-mesmo-com-a-chave-configurada" title="Permanent link">&para;</a></h3>
+<p>Confirme que sua chave pública chegou lá. Entre com senha e rode:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>cat<span class="w"> </span>~/.ssh/authorized_keys
+</code></pre></div>
+<p>Se estiver vazio ou sem sua chave, repita o passo 2.4. Lembre: no NAS as permissões ficam <code>755</code> e isso é normal para o <code>authorized_keys</code> — não é a causa do problema.</p>
+<h3 id="63-a-conexao-cai-sozinha-depois-de-alguns-minutos">6.3 A conexão cai sozinha depois de alguns minutos<a class="headerlink" href="#63-a-conexao-cai-sozinha-depois-de-alguns-minutos" title="Permanent link">&para;</a></h3>
+<p>Faltam <code>ServerAliveInterval 60</code> e <code>ServerAliveCountMax 5</code> no seu <code>~/.ssh/config</code> (passo 2.3).</p>
+<h3 id="64-git-push-da-permission-denied-publickey">6.4 <code>git push</code> dá "Permission denied (publickey)"<a class="headerlink" href="#64-git-push-da-permission-denied-publickey" title="Permanent link">&para;</a></h3>
+<p>Diagnostique em ordem, <strong>no servidor</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>ssh-add<span class="w"> </span>-l<span class="w">                     </span><span class="c1"># o agente foi encaminhado?</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com<span class="w">          </span><span class="c1"># o GitHub aceita a chave?</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>git<span class="w"> </span>remote<span class="w"> </span>-v<span class="w">                  </span><span class="c1"># a URL é SSH ou HTTPS?</span>
+</code></pre></div>
+<ul>
+<li><strong><code>ssh-add -l</code> diz "Could not open a connection to your authentication agent"</strong> — o encaminhamento não chegou. Verifique <code>ForwardAgent yes</code> no <code>~/.ssh/config</code> da sua máquina e se a chave está carregada localmente (<code>ssh-add -l</code> na sua máquina). Reconecte o VS Code depois de corrigir.</li>
+<li><strong><code>ssh-add -l</code> lista as chaves, mas o GitHub recusa</strong> — a chave pública provavelmente não foi cadastrada. Repita 4.2 e 4.3.</li>
+<li><strong><code>git remote -v</code> mostra <code>https://github.com/...</code></strong> — troque para SSH:
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>git@github.com:mariasilva/meu-projeto.git
+</code></pre></div></li>
+</ul>
+<h3 id="65-permissions-0755-are-too-open-this-private-key-will-be-ignored">6.5 "Permissions 0755 are too open. This private key will be ignored."<a class="headerlink" href="#65-permissions-0755-are-too-open-this-private-key-will-be-ignored" title="Permanent link">&para;</a></h3>
+<p>Você criou uma chave privada dentro do seu <em>home</em> no NAS. Ela <strong>não vai funcionar</strong>: as montagens de rede forçam <code>0755</code> em todo arquivo e o <code>chmod</code> não corrige isso de forma permanente. Não insista no <code>chmod</code>.</p>
+<p>A solução é a Parte 4: crie a chave na <strong>sua máquina</strong> e use o encaminhamento de agente. Se você já criou uma chave no <em>home</em> do servidor, apague-a e remova a pública correspondente do GitHub:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>rm<span class="w"> </span>-f<span class="w"> </span>~/.ssh/id_github<span class="w"> </span>~/.ssh/id_github.pub
+</code></pre></div>
+<h3 id="66-o-comando-gh-faz-coisas-estranhas">6.6 O comando <code>gh</code> faz coisas estranhas<a class="headerlink" href="#66-o-comando-gh-faz-coisas-estranhas" title="Permanent link">&para;</a></h3>
+<p><strong>Não use <code>gh</code> no servidor do LGBio.</strong> O <code>/usr/bin/gh</code> <strong>não é</strong> o GitHub CLI — é o <code>gitsome</code>, um projeto Python descontinuado que ocupa o mesmo nome de comando. <code>gh auth login</code> não vai autenticar nada; vai abrir uma ferramenta abandonada e provavelmente dar erro de dependência.</p>
+<p>Todo o fluxo deste tutorial funciona só com <code>git</code> e chave SSH, então você não precisa do <code>gh</code>. Se precisar do CLI oficial (para abrir <em>pull requests</em> pelo terminal), fale com o responsável — ver Apêndice A.3.</p>
+<h3 id="67-o-vs-code-trava-ao-clicar-em-sync-pull">6.7 O VS Code trava ao clicar em Sync / Pull<a class="headerlink" href="#67-o-vs-code-trava-ao-clicar-em-sync-pull" title="Permanent link">&para;</a></h3>
+<p>Normalmente é a passphrase esperando ser digitada onde não há onde digitar. Confirme que a chave está no agente <strong>da sua máquina</strong> (<code>ssh-add -l</code>) e reconecte. Se persistir, use <code>git push</code> / <code>git pull</code> pelo terminal integrado.</p>
+<h3 id="68-reinstalar-o-vscode-server-do-zero">6.8 Reinstalar o vscode-server do zero<a class="headerlink" href="#68-reinstalar-o-vscode-server-do-zero" title="Permanent link">&para;</a></h3>
+<p>Quando a conexão fica corrompida (instalação interrompida, NAS que encheu):</p>
+<ul>
+<li>Pelo VS Code: <code>Ctrl+Shift+P</code> → <strong><code>Remote-SSH: Uninstall VS Code Server from Host...</code></strong></li>
+<li>Ou por SSH normal, com o VS Code fechado: <code>rm -rf ~/.vscode-server</code></li>
+</ul>
+<p>Reconecte em seguida; ele se reinstala limpo.</p>
+<h3 id="69-o-terminal-esta-no-lugar-errado">6.9 O terminal está no lugar errado<a class="headerlink" href="#69-o-terminal-esta-no-lugar-errado" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>hostname<span class="w">   </span><span class="c1"># lgbio-ProLiant-DL580-Gen10 = servidor; outra coisa = sua máquina</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span><span class="w"> </span><span class="c1"># deve começar com /media/lgbio-nas1/</span>
+</code></pre></div>
+<p>Se o canto inferior esquerdo do VS Code não mostrar <code>SSH: lgbio</code>, você está numa janela local.</p>
+<hr />
+<h2 id="apendice-a-itens-opcionais-para-o-administrador-requer-sudo">Apêndice A — Itens opcionais para o administrador (requer sudo)<a class="headerlink" href="#apendice-a-itens-opcionais-para-o-administrador-requer-sudo" title="Permanent link">&para;</a></h2>
+<p>Nada aqui é necessário para o tutorial funcionar. O servidor <strong>já atende</strong> todos os pré-requisitos do VS Code Remote-SSH:</p>
+<table>
+<thead>
+<tr>
+<th>Requisito do VS Code</th>
+<th>Servidor LGBio</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kernel ≥ 4.18</td>
+<td>5.15.0-139-generic</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>glibc ≥ 2.28</td>
+<td>2.31 (Ubuntu 20.04.6)</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>libstdc++ ≥ 3.4.25</td>
+<td>GLIBCXX 3.4.28</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Acesso a <code>update.code.visualstudio.com</code></td>
+<td>HTTP 200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Acesso ao Marketplace de extensões</td>
+<td>HTTP 200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><code>git</code> presente</td>
+<td>2.25.1</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>SSH de saída para o GitHub (22 e 443)</td>
+<td>testado, funcionando</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Encaminhamento de agente (<code>AllowAgentForwarding</code>)</td>
+<td>default <code>yes</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td><code>vscode-server</code> em <em>home</em> no NAS</td>
+<td>em uso por 4 contas hoje</td>
+<td>OK</td>
+</tr>
+</tbody>
+</table>
+<p>Melhorias que dependem de <code>sudo</code>, em ordem de utilidade para uma turma:</p>
+<p><strong>A.1 — Permitir chaves SSH nos <em>homes</em> do NAS (resolve a raiz do problema)</strong></p>
+<p>Hoje as 98 montagens CIFS usam <code>file_mode=0755,dir_mode=0755</code>, o que torna <strong>impossível</strong> guardar chave privada no <em>home</em>: o OpenSSH recusa com <code>bad permissions</code>. Verificado: todas as chaves privadas existentes nos <em>homes</em> do NAS estão em <code>0755</code>, isto é, inutilizáveis — os usuários que tentaram configurar git por SSH lá estão com isso quebrado silenciosamente.</p>
+<p>Duas formas de resolver:</p>
+<ul>
+<li><strong>Preferível</strong> — remontar os shares com <code>file_mode=0600,dir_mode=0700</code>. Restringe demais para uso geral, então funciona melhor combinado com a opção abaixo.</li>
+<li><strong>Mais cirúrgico</strong> — criar um diretório em disco local para as chaves, com permissão correta, e apontar o SSH para lá por usuário:
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="c1"># &lt;DISCO_LOCAL&gt; = um volume em disco local do servidor, fora do NAS</span>
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">700</span><span class="w"> </span>-o<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-g<span class="w"> </span>&lt;user&gt;<span class="w"> </span>/media/&lt;DISCO_LOCAL&gt;/sshkeys/&lt;user&gt;
+<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="c1"># no ~/.ssh/config do usuário:</span>
+<a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="c1">#   IdentityFile /media/&lt;DISCO_LOCAL&gt;/sshkeys/&lt;user&gt;/id_github</span>
+</code></pre></div></li>
+</ul>
+<p>Enquanto nada disso for feito, o encaminhamento de agente (Parte 4 deste tutorial) é a solução correta e não requer intervenção.</p>
+<p><strong>A.2 — Atualizar o git (elimina o passo <code>git branch -m main</code>)</strong></p>
+<p>O git 2.25.1 do Ubuntu 20.04 ignora <code>init.defaultBranch</code> — confirmado por teste. Atualizar dispensa ensinar o rename a cada aluno:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>sudo<span class="w"> </span>add-apt-repository<span class="w"> </span>ppa:git-core/ppa
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git
+</code></pre></div>
+<p>(O PPA <code>git-core</code> está acessível a partir do servidor — verificado.)</p>
+<p><strong>A.3 — Resolver o conflito do comando <code>gh</code></strong></p>
+<p>O pacote <code>gitsome</code> é dono de <code>/usr/bin/gh</code> e impede instalar o GitHub CLI oficial no mesmo caminho:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>gitsome
+<a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="c1"># depois instalar o gh oficial seguindo cli.github.com</span>
+</code></pre></div>
+<p><strong>A.4 — Espaço no NAS</strong></p>
+<p>O volume está em <strong>97%</strong> (3,5 TB livres de 102 TB). Cada <code>.vscode-server</code> de aluno consome de 200 MB a mais de 2 GB. Uma turma inteira soma dezenas de GB. Para auditar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="k">for</span><span class="w"> </span>h<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>getent<span class="w"> </span>passwd<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F:<span class="w"> </span><span class="s1">'$6 ~ /lgbio-nas1/ {print $6}'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">  </span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$h</span><span class="s2">/.vscode-server"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>du<span class="w"> </span>-sh<span class="w"> </span><span class="s2">"</span><span class="nv">$h</span><span class="s2">/.vscode-server"</span>
+<a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="k">done</span>
+</code></pre></div>
+<p><strong>A.5 — Instalar o git-lfs</strong></p>
+<p>Ausente hoje (candidato apt 2.9.2-1). Útil se algum projeto precisar versionar arquivos médios:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git-lfs
+</code></pre></div>
+<p><strong>A.6 — Lembretes de criação de contas</strong></p>
+<ul>
+<li><code>/etc/default/useradd</code> define <code>SHELL=/bin/sh</code> — passar <code>-s /bin/bash</code> explicitamente, senão o aluno cai no <code>sh</code> (sem histórico, sem autocompletar).</li>
+<li>A política de senha (<code>pam_pwquality</code> com <code>enforce_for_root</code>) exige mínimo de 8 caracteres com maiúscula, minúscula, dígito e caractere especial. Senha inicial fraca faz o <code>chpasswd</code> falhar.</li>
+<li>Para acesso aos dados compartilhados de sequenciamento, adicionar ao grupo <code>admin_lgbio</code>.</li>
+<li><strong>Nome da pasta do <em>home</em> no NAS:</strong> hoje 42 das 106 contas têm o nome da pasta diferente do login (<code>amanda.melo</code> → <code>amandamelo</code>). Padronizar nas contas novas reduziria confusão — enquanto isso, o tutorial ensina o aluno a usar <code>echo $HOME</code>.</li>
+</ul>
+<hr />
+<h2 id="apendice-b-cartao-de-referencia-rapida">Apêndice B — Cartão de referência rápida<a class="headerlink" href="#apendice-b-cartao-de-referencia-rapida" title="Permanent link">&para;</a></h2>
+<p><strong>Conectar:</strong> <code>Ctrl+Shift+P</code> → <code>Remote-SSH: Connect to Host</code> → <code>lgbio</code></p>
+<p><strong>Atalhos no VS Code</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Windows/Linux</th>
+<th>macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paleta de comandos</td>
+<td><code>Ctrl+Shift+P</code></td>
+<td><code>Cmd+Shift+P</code></td>
+</tr>
+<tr>
+<td>Terminal integrado</td>
+<td><code>Ctrl+</code> <code>`</code></td>
+<td><code>Cmd+</code> <code>`</code></td>
+</tr>
+<tr>
+<td>Source Control (git)</td>
+<td><code>Ctrl+Shift+G</code></td>
+<td><code>Cmd+Shift+G</code></td>
+</tr>
+<tr>
+<td>Extensões</td>
+<td><code>Ctrl+Shift+X</code></td>
+<td><code>Cmd+Shift+X</code></td>
+</tr>
+<tr>
+<td>Buscar arquivo</td>
+<td><code>Ctrl+P</code></td>
+<td><code>Cmd+P</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagnóstico em cinco comandos</strong> (rode no servidor)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>hostname<span class="w">                </span><span class="c1"># estou no servidor?</span>
+<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span><span class="w">              </span><span class="c1"># qual é o meu home?</span>
+<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>df<span class="w"> </span>-h<span class="w"> </span>~<span class="w">                 </span><span class="c1"># tenho espaço?</span>
+<a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>ssh-add<span class="w"> </span>-l<span class="w">              </span><span class="c1"># o agente foi encaminhado?</span>
+<a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com<span class="w">   </span><span class="c1"># o GitHub me reconhece?</span>
+</code></pre></div>
+<p><strong>Onde fica cada coisa</strong></p>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>Arquivo</th>
+<th>Para que</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sua máquina</td>
+<td><code>~/.ssh/config</code></td>
+<td>apelido <code>lgbio</code>, porta 53846, <code>ForwardAgent yes</code></td>
+</tr>
+<tr>
+<td>Sua máquina</td>
+<td><code>~/.ssh/id_lgbio</code></td>
+<td>chave nº 1, privada</td>
+</tr>
+<tr>
+<td>Sua máquina</td>
+<td><code>~/.ssh/id_github</code></td>
+<td>chave nº 2, privada</td>
+</tr>
+<tr>
+<td>Servidor</td>
+<td><code>~/.ssh/authorized_keys</code></td>
+<td>chave nº 1, pública</td>
+</tr>
+<tr>
+<td>GitHub (web)</td>
+<td>Settings → SSH keys</td>
+<td>chave nº 2, pública</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regras de ouro</strong></p>
+<ol>
+<li>Chave privada nunca sai da sua máquina — no NAS ela nem funcionaria.</li>
+<li>Dados brutos ficam no servidor; só código vai para o GitHub.</li>
+<li>Nunca adivinhe o caminho do seu <em>home</em>: <code>echo $HOME</code>.</li>
+<li>Errou a senha? Espere 10 minutos em vez de insistir (fail2ban).</li>
+<li>Análise longa? <code>tmux</code>.</li>
+<li><code>gh</code> no servidor não é o GitHub CLI — não use.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Tutoriais">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Tutoriais
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../contato/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Contato">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Contato
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Laboratório de Bioinformática e Biodiversidade — Universidade Estadual de Goiás
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/LBB-UEG" target="_blank" rel="noopener" title="LBB no GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.ueg.br/" target="_blank" rel="noopener" title="Universidade Estadual de Goiás" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
